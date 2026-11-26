@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sempai Room</title>
+  <style>
+    :root {
+      --fondo: #101321;
+      --barra: #0A0D18;
+      --tarjeta: #191D32;
+      --tarjeta-oscura: #12172A;
+      --borde: rgba(190, 202, 255, 0.12);
+      --morado: #6C8CFF;
+      --coral: #35D6C8;
+      --dorado: #D9A7FF;
+      --texto: #F4F5FF;
+      --suave: #A8B0C8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--fondo);
+      color: var(--texto);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* MENU LATERAL */
+    aside {
+      width: 250px;
+      background: var(--barra);
+      border-right: 1px solid var(--borde);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--dorado);
+      letter-spacing: 3px;
+    }
+
+    .perfil {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--morado), var(--coral));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--suave);
+      padding: 11px 14px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .menu button:hover,
+    .menu button.activo {
+      background: rgba(108, 140, 255, 0.18);
+      color: var(--texto);
+      border-color: rgba(108, 140, 255, 0.48);
+    }
+
+    .creditos-superiores {
+      display: flex;
+      justify-content: flex-end;
+      margin: -8px 0 18px;
+      color: var(--suave);
+      font-size: .72rem;
+      text-align: right;
+      line-height: 1.45;
+    }
+    .creditos-superiores strong {
+      color: var(--dorado);
+      font-weight: 700;
+    }
+    @media (max-width: 640px) {
+      .creditos-superiores { font-size: .65rem; margin-top: -12px; }
+    }
+
+
+    .aviso-proyecto{background:linear-gradient(120deg,rgba(108,140,255,.16),rgba(53,214,200,.10));border:1px solid rgba(108,140,255,.38);border-radius:15px;padding:17px 19px;margin:0 0 18px;}
+    .aviso-proyecto h2{font-size:1.02rem;margin-bottom:7px;color:var(--texto)}
+    .aviso-proyecto p{font-size:.84rem;line-height:1.65;color:var(--suave)}
+    .aviso-proyecto strong{color:var(--dorado)}
+    .descripcion-cosplay{color:var(--suave);font-size:.88rem;line-height:1.65;margin:8px 0 18px;max-width:850px}
+
+    /* CONTENIDO */
+    main {
+      flex: 1;
+      padding: 24px;
+      max-width: 1400px;
+    }
+
+    .pantalla {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .pantalla.visible {
+      display: flex;
+    }
+
+    .tarjeta {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .cabecera-sec {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .cabecera-sec h2,
+    .cabecera-sec h3 {
+      font-size: 0.98rem;
+    }
+
+    .btn-ver-mas {
+      background: rgba(108, 140, 255, 0.18);
+      color: #BFD0FF;
+      border: 1px solid rgba(108, 140, 255, 0.42);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ver-mas:hover {
+      background: var(--morado);
+      color: #fff;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-morado { background: var(--morado); color: #fff; }
+    .btn-coral { background: var(--coral); color: #fff; }
+    .btn-dorado { background: rgba(217, 167, 255, 0.16); color: var(--dorado); border: 1px solid rgba(217, 167, 255, 0.42); }
+    .btn-gris { background: rgba(190, 202, 255, 0.08); color: var(--texto); }
+
+    /* FILA 1: EN VIVO */
+    .vivo-box {
+      display: grid;
+      grid-template-columns: 260px 1fr 280px;
+      gap: 16px;
+      align-items: center;
+      background: linear-gradient(135deg, #202744, #252044);
+    }
+
+    .preview-video {
+      height: 150px;
+      border-radius: 12px;
+      background: radial-gradient(circle, #303B78, #101321);
+      border: 1px solid var(--borde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--suave);
+      font-size: 0.82rem;
+    }
+
+    .etiqueta-vivo {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--coral);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .reacciones {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .reacciones button {
+      background: rgba(190, 202, 255, 0.07);
+      border: 1px solid var(--borde);
+      color: var(--texto);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .chat-corto {
+      background: rgba(16, 19, 33, 0.72);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .chat-corto div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* FILA 2: COSPLAY + MATCH */
+    .fila-media {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+
+    .cosplay-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .cos-item {
+      background: var(--tarjeta-oscura);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .cos-img {
+      height: 115px;
+      background: #202943;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--suave);
+    }
+
+    .cos-txt {
+      padding: 8px;
+      font-size: 0.76rem;
+    }
+
+    .match-corto {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .carta-match {
+      width: 105px;
+      height: 145px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #30284E, #151A2B);
+      border: 1px solid rgba(217, 167, 255, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      font-size: 0.76rem;
+      color: var(--dorado);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* FILA 3: TIENDA + CREADORES + RESCATE */
+    .fila-baja {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tienda-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .prod-mini {
+      background: var(--tarjeta-oscura);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .prod-img {
+      height: 65px;
+      border-radius: 8px;
+      background: #202943;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: var(--suave);
+    }
+
+    .creadores-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .creador-mini {
+      background: var(--tarjeta-oscura);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .barra {
+      width: 100%;
+      height: 6px;
+      background: rgba(190, 202, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .barra span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--morado), var(--dorado));
+    }
+
+    .rescate-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rescate-mini {
+      background: var(--tarjeta-oscura);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* SECCIONES COMPLETAS AL DAR "VER MÁS" */
+    .top-completa {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--borde);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cuadricula-completa {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .tarjeta-completa {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 1100px) {
+      .vivo-box, .fila-media, .fila-baja { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 800px) {
+      body { flex-direction: column; }
+      aside { width: 100%; }
+    }
+  
+    /* COMUNIDAD // MURO SOCIAL */
+    .comunidad-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,.8fr);gap:18px;align-items:start}
+    .comunidad-col,.comunidad-sidebar{display:flex;flex-direction:column;gap:16px;min-width:0}
+    .tabs-muro{display:flex;gap:8px;flex-wrap:wrap}
+    .tabs-muro button,.btn-secundario{background:rgba(190,202,255,.07);color:var(--suave);border:1px solid var(--borde);border-radius:9px;padding:9px 13px;font-weight:700;cursor:pointer}
+    .tabs-muro button.activo{background:rgba(108,140,255,.22);color:#fff;border-color:rgba(108,140,255,.58)}
+    .form-publicacion{display:flex;flex-direction:column;gap:10px}
+    .form-publicacion textarea{width:100%;background:var(--tarjeta-oscura);color:var(--texto);border:1px solid var(--borde);border-radius:10px;padding:12px;resize:vertical}
+    .form-acciones{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .publicacion{background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+    .post-cabecera,.usuario-fila{display:flex;align-items:center;gap:10px}
+    .post-avatar,.usuario-avatar{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--morado),var(--coral));font-weight:800;overflow:hidden}
+    .post-avatar img,.usuario-avatar img{width:100%;height:100%;object-fit:cover}
+    .post-meta{flex:1;min-width:0}.post-meta strong{display:block;font-size:.88rem}.post-meta span,.post-fecha{color:var(--suave);font-size:.72rem}
+    .post-texto{font-size:.88rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+    .post-imagen,.post-video{width:100%;max-height:420px;object-fit:contain;border-radius:10px;background:var(--tarjeta-oscura)}
+    .perfil-publicador{display:flex;flex-direction:column;gap:10px;margin-top:18px;padding:14px;background:var(--tarjeta-oscura);border:1px solid var(--borde);border-radius:12px}
+    .perfil-publicador textarea{width:100%;background:var(--tarjeta);color:var(--texto);border:1px solid var(--borde);border-radius:10px;padding:12px;resize:vertical}
+    .perfil-avatar-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0 12px}
+    .post-acciones{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--borde);padding-top:10px}
+    .post-acciones button{background:transparent;color:var(--suave);border:0;padding:7px 10px;cursor:pointer;border-radius:8px}
+    .post-acciones button:hover,.post-acciones button.liked{color:var(--coral);background:rgba(232,106,146,.1)}
+    .comentarios{display:flex;flex-direction:column;gap:8px}.comentario{background:var(--tarjeta-oscura);border-radius:9px;padding:9px 11px;font-size:.78rem;line-height:1.45}
+    .comentario strong{color:#BFD0FF;margin-right:5px}.comentario-form{display:flex;gap:8px}.comentario-form input{min-width:0;flex:1;background:var(--tarjeta-oscura);color:var(--texto);border:1px solid var(--borde);border-radius:9px;padding:10px}
+    .usuario-fila .datos{flex:1;min-width:0}.usuario-fila .datos strong{display:block;font-size:.8rem}.usuario-fila .datos span{color:var(--suave);font-size:.7rem}
+    .lista-usuarios{display:flex;flex-direction:column;gap:12px}.usuario-fila button{flex-shrink:0}
+    .perfil-portada{height:125px;border-radius:12px;background:linear-gradient(120deg,#263B70,#6c8cff 55%,#35d6c8);margin-bottom:-28px}
+    .perfil-cabecera{display:flex;align-items:end;gap:12px;padding:0 12px;flex-wrap:wrap}.perfil-grande{width:76px;height:76px;border:4px solid var(--tarjeta);border-radius:20px;font-size:1.3rem}
+    .perfil-info{flex:1;min-width:150px;padding-bottom:4px}.perfil-info h2{font-size:1.05rem}.perfil-info p{color:var(--suave);font-size:.78rem;margin-top:3px}
+    .perfil-stats{display:flex;gap:18px;flex-wrap:wrap;padding:14px 12px 0;color:var(--suave);font-size:.78rem}.perfil-stats strong{color:var(--texto)}
+    .chat-vivo-completo{margin-top:16px;background:var(--tarjeta-oscura);border:1px solid var(--borde);border-radius:12px;padding:14px}
+    .chat-vivo-lista{height:310px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:8px 2px}
+    .comentario-vivo{padding:8px 10px;border-radius:9px;background:var(--tarjeta);font-size:.84rem;animation:entradaComentario .35s ease both}
+    .comentario-vivo strong{color:var(--coral);margin-right:5px}
+    @keyframes entradaComentario{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .chat-vivo-pie{font-size:.72rem;color:var(--suave);margin-top:8px}
+
+    .vacio-muro{text-align:center;padding:28px 16px;color:var(--suave);background:var(--tarjeta-oscura);border:1px dashed var(--borde);border-radius:12px;font-size:.85rem}
+    .perfil-relaciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+    .tarjeta-relacion{background:var(--tarjeta-oscura);border:1px solid var(--borde);border-radius:12px;padding:13px;min-width:0}
+    .tarjeta-relacion .cabecera-sec{margin-bottom:12px}
+    .tarjeta-relacion .cabecera-sec strong{color:var(--dorado)}
+    @media(max-width:600px){.perfil-relaciones{grid-template-columns:1fr}}
+    @media(max-width:900px){.comunidad-layout{grid-template-columns:1fr}}
+    @media(max-width:520px){.perfil-cabecera{align-items:center}.perfil-grande{width:64px;height:64px}}
+
+  </style>
+</head>
+<body>
+
+  <aside>
+    <div class="logo">Sempai <span>Room</span></div>
+
+    <div class="perfil">
+      <div class="avatar">KV</div>
+      <div>
+        <div style="font-size:0.88rem;font-weight:700;">Otaku_Master_88</div>
+        <div style="font-size:0.74rem;color:var(--suave);">Nivel 21 · Cosplay Sage</div>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <button id="btn-inicio" class="activo" onclick="mostrar('inicio')">🏠 Página Principal</button>
+      <button id="btn-vivo" onclick="mostrar('vivo')">🔥 En Vivo // Reacciones</button>
+      <button id="btn-cosplay" onclick="mostrar('cosplay')">🎭 Cosplay // Escena</button>
+      <button id="btn-match" onclick="mostrar('match')">💖 Match Anime</button>
+      <button id="btn-tienda" onclick="mostrar('tienda')">🛍️ Tienda Anime</button>
+      <button id="btn-creadores" onclick="mostrar('creadores')">📚 Agregar Manga</button>
+      <button id="btn-rescate" onclick="mostrar('rescate')">🆘 Rescate // Obras</button>
+      <button id="btn-comunidad" onclick="mostrar('comunidad')">👥 Comunidad // Muro</button>
+      <button id="btn-perfil" onclick="abrirMiPerfil()">👤 Mi perfil</button>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="creditos-superiores">Desarrollado por&nbsp;<strong>Angelica Magdalena Garduño Lepe</strong></div>
+
+    <!-- =====================================
+         PÁGINA PRINCIPAL (TODAS LAS SECCIONES)
+    ====================================== -->
+    <div id="inicio" class="pantalla visible">
+      <section class="aviso-proyecto">
+        <h2>✨ ¡Bienvenido a Sempai Room! Este es el comienzo de algo que podemos crear juntos.</h2>
+        <p><strong>Esta página es una simulación / prototipo:</strong> algunas funciones, perfiles, publicaciones y cifras son de demostración; todavía no es una red social en funcionamiento con usuarios reales. Queremos descubrir si a ti también te gustaría que Sempai Room se convierta en una comunidad real. Si te emociona la idea, síguenos en nuestras redes sociales, comparte el proyecto y cuéntales a tus amigos. Tu apoyo nos ayudará a impulsar esta propuesta y acercarnos a hacerla realidad. 💙</p>
+        <p>La meta es crear un espacio para disfrutar del anime, compartir nuestros gustos, descubrir creadores, conocer personas, hacer amistades y divertirnos juntos en este maravilloso mundo otaku. ¡Súmate desde el principio!</p>
+      </section>
+
+      <!-- 1. EN VIVO -->
+      <section class="tarjeta vivo-box">
+        <div class="preview-video">
+          <span class="etiqueta-vivo">● EN VIVO</span>
+          Capítulo en vivo
+        </div>
+
+        <div>
+          <div class="cabecera-sec" style="margin-bottom:6px;">
+            <h2 style="font-size:1.1rem;">¡CAPÍTULO EN VIVO: NEON GENESIS // DESOLATION — T2, EP 8!</h2>
+            <button class="btn-ver-mas" onclick="mostrar('vivo')">Ver más</button>
+          </div>
+          <p style="font-size:0.82rem;color:var(--suave);margin-bottom:10px;">14,320 viendo · Reacciona en vivo con la comunidad</p>
+          <button class="btn btn-morado" onclick="alert('Entrando a la sala en vivo...')">▶ UNIRSE A LA SALA</button>
+
+          <div class="reacciones">
+            <button onclick="reaccionar('😭 ¡¡¡LLORANDO!!!')">😭 Llorar</button>
+            <button onclick="reaccionar('😂 ¡¡¡JAJAJA!!!')">😂 Reír</button>
+            <button onclick="reaccionar('🔥 ¡¡¡ÉPICO!!!')">🔥 Hype</button>
+          </div>
+        </div>
+
+        <div class="chat-corto" id="chat-mini">
+          <div><span><strong>Aoi:</strong> ¡¡¡NOOOOOO!!! 💔</span><span style="color:var(--suave);">14:01</span></div>
+          <div><span><strong>Ren:</strong> ¡¡¡VAMOS SHINJI!!! 😭</span><span style="color:var(--suave);">14:01</span></div>
+          <div><span><strong>Mika:</strong> ¡¡¡LA ESPADA!!! ⚔️🔥</span><span style="color:var(--suave);">14:02</span></div>
+        </div>
+      </section>
+
+      <!-- 2. COSPLAY + 3. MATCH -->
+      <div class="fila-media">
+        <section class="tarjeta">
+          <div class="cabecera-sec">
+            <h3>🎭 LO MEJOR DEL COSPLAY SEMANAL</h3>
+            <button class="btn-ver-mas" onclick="mostrar('cosplay')">Ver más</button>
+          </div>
+          <div class="cosplay-4">
+            <div class="cos-item">
+              <div class="cos-img">Video #1</div>
+              <div class="cos-txt"><strong>Gojo_88</strong><br><span style="color:var(--suave);">❤️ 8.8K</span></div>
+            </div>
+            <div class="cos-item">
+              <div class="cos-img">Video #2</div>
+              <div class="cos-txt"><strong>Yor_MX</strong><br><span style="color:var(--suave);">❤️ 1.9K</span></div>
+            </div>
+            <div class="cos-item">
+              <div class="cos-img">Video #3</div>
+              <div class="cos-txt"><strong>Tanjiro_K</strong><br><span style="color:var(--suave);">❤️ 1.3K</span></div>
+            </div>
+            <div class="cos-item">
+              <div class="cos-img">Video #4</div>
+              <div class="cos-txt"><strong>Nezuko_A</strong><br><span style="color:var(--suave);">❤️ 1.3K</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tarjeta">
+          <div class="cabecera-sec">
+            <h3>💖 MATCH DE PERSONAJE</h3>
+            <button class="btn-ver-mas" onclick="mostrar('match')">Ver más</button>
+          </div>
+          <div class="match-corto">
+            <div class="carta-match">Carta de Personaje</div>
+            <div>
+              <h4 id="nombre-match" style="color:var(--dorado);font-size:1rem;margin-bottom:4px;">Roronoa Zoro</h4>
+              <p style="font-size:0.78rem;color:var(--suave);margin-bottom:10px;">Valiente, leal y enfocado</p>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-coral" onclick="cambiarMatch(true)">💖 Match</button>
+                <button class="btn btn-gris" onclick="cambiarMatch(false)">Siguiente</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 4. TIENDA + 5. CREADORES + 6. RESCATE -->
+      <div class="fila-baja">
+        <section class="tarjeta">
+          <div class="cabecera-sec">
+            <h3>🛍️ TIENDA OTAKU</h3>
+            <button class="btn-ver-mas" onclick="mostrar('tienda')">Ver más</button>
+          </div>
+          <div class="tienda-3">
+            <div class="prod-mini">
+              <div class="prod-img">Figura</div>
+              <span style="font-size:0.74rem;">Edición Limitada</span>
+              <strong style="font-size:0.78rem;color:var(--dorado);">$199 USD</strong>
+            </div>
+            <div class="prod-mini">
+              <div class="prod-img">Chaqueta</div>
+              <span style="font-size:0.74rem;">Chaqueta Anime</span>
+              <strong style="font-size:0.78rem;color:var(--dorado);">$85 USD</strong>
+            </div>
+            <div class="prod-mini">
+              <div class="prod-img">Mangas</div>
+              <span style="font-size:0.74rem;">Set Colección</span>
+              <strong style="font-size:0.78rem;color:var(--dorado);">$45 USD</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="tarjeta">
+          <div class="cabecera-sec">
+            <h3>📚 AGREGAR MANGA</h3>
+            <button class="btn-ver-mas" onclick="mostrar('creadores')">Ver más</button>
+          </div>
+          <div class="creadores-2">
+            <div class="creador-mini">
+              <div>
+                <strong style="font-size:0.78rem;">PUBLICA TU HISTORIA</strong>
+                <p style="font-size:0.72rem;color:var(--suave);">Manga · Manhwa · Webtoon</p>
+                <div class="barra"><span style="width:100%;"></span></div>
+              </div>
+              <button class="btn btn-dorado" style="padding:6px;font-size:0.72rem;">✨ Apoyar</button>
+            </div>
+            <div class="creador-mini">
+              <div>
+                <strong style="font-size:0.78rem;">ENCUENTRA LECTORES</strong>
+                <p style="font-size:0.72rem;color:var(--suave);">Comparte capítulos y sinopsis</p>
+                <div class="barra"><span style="width:100%;"></span></div>
+              </div>
+              <button class="btn btn-dorado" style="padding:6px;font-size:0.72rem;">✨ Apoyar</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tarjeta">
+          <div class="cabecera-sec">
+            <h3>🆘 RESCATE DE OBRAS</h3>
+            <button class="btn-ver-mas" onclick="mostrar('rescate')">Ver más</button>
+          </div>
+          <div class="rescate-lista">
+            <div class="rescate-mini">
+              <div>
+                <strong style="font-size:0.78rem;">NANA — continuación</strong>
+                <p id="f1" style="font-size:0.72rem;color:var(--dorado);">Manga en pausa desde 2009</p>
+              </div>
+              <button class="btn btn-morado" style="padding:6px 10px;font-size:0.72rem;" onclick="document.getElementById('f1').textContent='Tu apoyo fue registrado en esta simulación'">Firmar</button>
+            </div>
+            <div class="rescate-mini">
+              <div>
+                <strong style="font-size:0.78rem;">X / 1999 — CLAMP</strong>
+                <p id="f2" style="font-size:0.72rem;color:var(--dorado);">Manga en pausa desde 2003</p>
+              </div>
+              <button class="btn btn-morado" style="padding:6px 10px;font-size:0.72rem;" onclick="document.getElementById('f2').textContent='Tu apoyo fue registrado en esta simulación'">Firmar</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+
+    <!-- =====================================
+         SECCIONES COMPLETAS AL DAR "VER MÁS"
+    ====================================== -->
+    <div id="vivo" class="pantalla">
+      <div class="top-completa">
+        <h1>🔥 Capítulo en Vivo & Reacciones</h1>
+        <button class="btn btn-gris" onclick="mostrar('inicio')">← Volver a la página principal</button>
+      </div>
+      <div class="tarjeta">
+        <div class="preview-video" style="height:280px;margin-bottom:14px;">
+          <span class="etiqueta-vivo">● EN VIVO</span>
+          Sala completa de transmisión y reacciones en vivo
+        </div>
+        <div class="reacciones">
+          <button onclick="agregarComentarioPropio('😭 ¡¡¡LLORANDO!!!')">😭 Llorar</button>
+          <button onclick="agregarComentarioPropio('😂 ¡¡¡JAJAJA!!!')">😂 Reír</button>
+          <button onclick="agregarComentarioPropio('🔥 ¡¡¡ÉPICO!!!')">🔥 Hype</button>
+          <button onclick="agregarComentarioPropio('😱 ¡¡¡QUÉ!!!')">😱 Sorpresa</button>
+        </div>
+        <div class="chat-vivo-completo">
+          <div class="cabecera-sec"><h3>💬 Chat en vivo</h3><span style="color:#35D6C8;font-size:.75rem;font-weight:700;">● COMENTARIOS EN DIRECTO</span></div>
+          <div id="chat-vivo-lista" class="chat-vivo-lista" aria-live="polite"></div>
+          <div class="chat-vivo-pie">Simulación de comentarios: aparecerán uno tras otro mientras estés en la transmisión.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cosplay" class="pantalla">
+      <div class="top-completa">
+        <h1>🎭 Cosplay // Escena</h1>
+        <button class="btn btn-gris" onclick="mostrar('inicio')">← Volver a la página principal</button>
+      </div>
+      <p class="descripcion-cosplay">¡Este será el espacio para descubrir y compartir cosplays de la comunidad! Aquí podrás encontrar fotografías, videos, caracterizaciones e interpretaciones de tus personajes favoritos. Un lugar para mostrar tu creatividad, inspirarte con otros cosplayers y celebrar juntos el talento otaku. ✨</p>
+      <div class="cuadricula-completa">
+        <div class="tarjeta-completa">
+          <div class="cos-img" style="height:160px;border-radius:10px;">Video Cosplay #1</div>
+          <h4>@GojoSatoru_88</h4>
+          <button class="btn btn-coral">Ver video</button>
+        </div>
+        <div class="tarjeta-completa">
+          <div class="cos-img" style="height:160px;border-radius:10px;">Video Cosplay #2</div>
+          <h4>@YorForger_MX</h4>
+          <button class="btn btn-coral">Ver video</button>
+        </div>
+        <div class="tarjeta-completa">
+          <div class="cos-img" style="height:160px;border-radius:10px;">Video Cosplay #3</div>
+          <h4>@Tanjiro_Kun</h4>
+          <button class="btn btn-coral">Ver video</button>
+        </div>
+        <div class="tarjeta-completa">
+          <div class="cos-img" style="height:160px;border-radius:10px;">Video Cosplay #4</div>
+          <h4>@Nezuko_Art</h4>
+          <button class="btn btn-coral">Ver video</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="match" class="pantalla">
+      <div class="top-completa">
+        <h1>💖 Match Anime</h1>
+        <p style="color:var(--suave);font-size:.9rem;line-height:1.6;margin-top:7px;max-width:850px;">¿Te imaginas encontrar a alguien con una personalidad, gustos o energía parecida a la de tu personaje de anime favorito? Descubre personas con intereses afines, conecta con él o ella y encuentra a tu posible pareja ideal. ¡Quién sabe, quizá tu próxima historia de amor comience aquí!</p>
+        <button class="btn btn-gris" onclick="mostrar('inicio')">← Volver a la página principal</button>
+      </div>
+      <div class="cuadricula-completa">
+        <div class="tarjeta-completa">
+          <div>
+            <span style="color:var(--dorado);font-size:0.78rem;font-weight:700;">Personaje: Roronoa Zoro</span>
+            <h3 style="margin:6px 0;">Kenji_24</h3>
+            <p style="font-size:0.82rem;color:var(--suave);">Afinidad 94% · Valiente y leal</p>
+          </div>
+          <button class="btn btn-coral" onclick="alert('¡Match enviado!')">💖 Hacer Match</button>
+        </div>
+        <div class="tarjeta-completa">
+          <div>
+            <span style="color:var(--dorado);font-size:0.78rem;font-weight:700;">Personaje: Violet Evergarden</span>
+            <h3 style="margin:6px 0;">Valeria_Sky</h3>
+            <p style="font-size:0.82rem;color:var(--suave);">Afinidad 91% · Sensible y romántica</p>
+          </div>
+          <button class="btn btn-coral" onclick="alert('¡Match enviado!')">💖 Hacer Match</button>
+        </div>
+        <div class="tarjeta-completa">
+          <div>
+            <span style="color:var(--dorado);font-size:0.78rem;font-weight:700;">Personaje: Satoru Gojo</span>
+            <h3 style="margin:6px 0;">Dante_Zero</h3>
+            <p style="font-size:0.82rem;color:var(--suave);">Afinidad 89% · Divertido y cosplayer</p>
+          </div>
+          <button class="btn btn-coral" onclick="alert('¡Match enviado!')">💖 Hacer Match</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tienda" class="pantalla">
+      <div class="top-completa">
+        <h1>🛍️ Tienda Anime</h1>
+        <p style="color:var(--suave);font-size:.9rem;line-height:1.6;margin-top:7px;max-width:850px;">¡Este es tu rincón para descubrir el mundo del anime! Aquí encontrarás productos de tus series favoritas, figuras, mangas, ropa, accesorios, coleccionables y tiendas especializadas para explorar. Una vitrina para descubrir artículos y apoyar a comercios del mundo otaku.</p>
+        <button class="btn btn-gris" onclick="mostrar('inicio')">← Volver a la página principal</button>
+      </div>
+      <div class="cuadricula-completa">
+        <div class="tarjeta-completa">
+          <div class="prod-img" style="height:120px;">Figura</div>
+          <h4>Figura Edición Limitada</h4>
+          <strong style="color:var(--dorado);">$199 USD</strong>
+          <button class="btn btn-morado">🛒 Ver producto</button>
+        </div>
+        <div class="tarjeta-completa">
+          <div class="prod-img" style="height:120px;">Chaqueta</div>
+          <h4>Chaqueta Anime Unisex</h4>
+          <strong style="color:var(--dorado);">$85 USD</strong>
+          <button class="btn btn-morado">🛒 Ver producto</button>
+        </div>
+        <div class="tarjeta-completa">
+          <div class="prod-img" style="height:120px;">Mangas</div>
+          <h4>Set Colección</h4>
+          <strong style="color:var(--dorado);">$45 USD</strong>
+          <button class="btn btn-morado">🛒 Ver producto</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="creadores" class="pantalla">
+      <div class="top-completa">
+        <h1>📚 Agregar Manga</h1>
+        <button class="btn btn-gris" onclick="mostrar('inicio')">← Volver a la página principal</button>
+      </div>
+      <div class="tarjeta-completa" style="display:block;margin-bottom:16px;">
+        <h2 style="margin-bottom:8px;">✨ Tu historia merece ser descubierta</h2>
+        <p style="color:var(--suave);line-height:1.65;">Este espacio está creado para apoyar a todas las personas que desean dar a conocer sus obras. Si creas manga, manhwa, webtoon o cómic, aquí podrás presentar tu proyecto, compartir tus capítulos y encontrar lectores que quieran conocer tu trabajo. ¡Queremos ayudar a que nuevas historias encuentren su comunidad!</p>
+        <p style="color:var(--dorado);font-size:.78rem;margin-top:10px;">Prototipo: las publicaciones que agregues aquí se mostrarán en esta demostración, en tu navegador.</p>
+      </div>
+      <form class="tarjeta-completa" id="form-agregar-manga" style="display:block;margin-bottom:16px;" onsubmit="publicarMangaDemo(event)">
+        <h3 style="margin-bottom:12px;">📖 Presenta tu manga o manhwa</h3>
+        <label style="display:block;margin:9px 0 5px;">Título de tu obra</label>
+        <input id="manga-titulo" required maxlength="90" placeholder="Ej. El jardín de las estrellas" style="width:100%;padding:11px;border-radius:10px;border:1px solid var(--borde);background:var(--fondo);color:var(--texto);">
+        <label style="display:block;margin:9px 0 5px;">Tipo de obra</label>
+        <select id="manga-tipo" style="width:100%;padding:11px;border-radius:10px;border:1px solid var(--borde);background:var(--fondo);color:var(--texto);"><option>Manga</option><option>Manhwa</option><option>Webtoon</option><option>Cómic</option><option>Novela ilustrada</option></select>
+        <label style="display:block;margin:9px 0 5px;">Sinopsis</label>
+        <textarea id="manga-sinopsis" required maxlength="600" rows="3" placeholder="Cuéntales a los lectores de qué trata tu historia..." style="width:100%;padding:11px;border-radius:10px;border:1px solid var(--borde);background:var(--fondo);color:var(--texto);resize:vertical;"></textarea>
+        <label style="display:block;margin:9px 0 5px;">Portada o capítulos (imágenes o PDF)</label>
+        <input id="manga-archivos" type="file" accept="image/*,.pdf" multiple style="width:100%;padding:9px;color:var(--suave);">
+        <button class="btn btn-morado" type="submit" style="margin-top:14px;">＋ Publicar obra de demostración</button>
+      </form>
+      <div class="tarjeta-completa" style="display:block;">
+        <h3 style="margin-bottom:12px;">🌟 Obras de la comunidad</h3>
+        <div id="lista-mangas-demo"><p style="color:var(--suave);font-size:.85rem;">Aquí aparecerán las obras que se publiquen en esta demostración.</p></div>
+      </div>
+    </div>
+
+    <div id="rescate" class="pantalla">
+      <div class="top-completa">
+        <div><h1>🆘 Rescate de Obras</h1><p style="color:var(--suave);font-size:.85rem;margin-top:7px;">¿Qué historias se quedaron en pausa, sin continuación o fuera de circulación y te gustaría volver a descubrir? Este espacio reúne casos reales y permite a la comunidad expresar qué obras quisiera ver retomadas, reeditadas o adaptadas.</p></div>
+        <button class="btn btn-gris" onclick="mostrar('inicio')">← Volver a la página principal</button>
+      </div>
+      <div class="tarjeta-completa" style="display:block;margin-bottom:12px;">
+        <h3>NANA — Ai Yazawa</h3><p style="color:var(--suave);font-size:.82rem;line-height:1.55;margin:7px 0;">Manga en pausa indefinida desde 2009. Un caso muy conocido de lectores que siguen esperando noticias y una posible continuación.</p><p style="color:var(--dorado);font-size:.75rem;">Estado: pausa indefinida · No se ha anunciado una fecha de regreso.</p><button class="btn btn-morado" onclick="apoyarObra(this)">♡ Me gustaría que continuara <span>0</span></button>
+      </div>
+      <div class="tarjeta-completa" style="display:block;margin-bottom:12px;">
+        <h3>X / 1999 — CLAMP</h3><p style="color:var(--suave);font-size:.82rem;line-height:1.55;margin:7px 0;">Manga que quedó sin conclusión tras entrar en pausa en 2003. Es recordado por sus lectores como una historia cuyo desenlace sigue pendiente.</p><p style="color:var(--dorado);font-size:.75rem;">Estado: obra inconclusa / pausa prolongada.</p><button class="btn btn-morado" onclick="apoyarObra(this)">♡ Me gustaría que continuara <span>0</span></button>
+      </div>
+      <div class="tarjeta-completa" style="display:block;margin-bottom:12px;">
+        <h3>Glass Mask (La máscara de cristal) — Suzue Miuchi</h3><p style="color:var(--suave);font-size:.82rem;line-height:1.55;margin:7px 0;">Manga de larga publicación cuya historia permanece sin un cierre publicado; su último capítulo nuevo se publicó en 2012 y la autora ha expresado su intención de terminarlo.</p><p style="color:var(--dorado);font-size:.75rem;">Estado: continuación pendiente.</p><button class="btn btn-morado" onclick="apoyarObra(this)">♡ Me gustaría que continuara <span>0</span></button>
+      </div>
+      <div class="tarjeta-completa" style="display:block;margin-bottom:12px;">
+        <h3>Vagabond — Takehiko Inoue</h3><p style="color:var(--suave);font-size:.82rem;line-height:1.55;margin:7px 0;">Manga que lleva años sin reanudar su serialización regular. Su historia quedó en pausa y muchos lectores esperan saber si tendrá continuación.</p><p style="color:var(--dorado);font-size:.75rem;">Estado: pausa prolongada.</p><button class="btn btn-morado" onclick="apoyarObra(this)">♡ Me gustaría que continuara <span>0</span></button>
+      </div>
+      <div class="tarjeta-completa" style="display:block;margin-bottom:12px;">
+        <h3>Candy Candy — ¿Un remake o una nueva adaptación?</h3><p style="color:var(--suave);font-size:.82rem;line-height:1.55;margin:7px 0;">A diferencia de los casos anteriores, el manga original sí concluyó. Lo que muchos fans desean es volver a ver la historia en una nueva adaptación. Su explotación oficial se ha visto complicada por una disputa de derechos entre sus creadoras.</p><p style="color:var(--dorado);font-size:.75rem;">Estado: manga concluido · remake/adaptación no anunciada.</p><button class="btn btn-morado" onclick="apoyarObra(this)">♡ Me gustaría una nueva adaptación <span>0</span></button>
+      </div>
+      <div class="tarjeta-completa" style="display:block;margin-top:16px;">
+        <h3>💌 ¿Qué otra obra te gustaría rescatar?</h3><p style="color:var(--suave);font-size:.82rem;margin:6px 0 10px;">Propón un manga, manhwa, anime o cómic y cuéntanos qué te gustaría que sucediera con él.</p><input id="propuesta-rescate" maxlength="120" placeholder="Nombre de la obra" style="width:100%;padding:11px;border-radius:10px;border:1px solid var(--borde);background:var(--fondo);color:var(--texto);"><textarea id="motivo-rescate" rows="2" maxlength="300" placeholder="¿Por qué te gustaría que regresara?" style="width:100%;margin-top:8px;padding:11px;border-radius:10px;border:1px solid var(--borde);background:var(--fondo);color:var(--texto);"></textarea><button class="btn btn-morado" style="margin-top:9px;" onclick="enviarPropuestaRescate()">Enviar propuesta</button><div id="lista-propuestas-rescate" style="margin-top:12px;"></div>
+      </div>
+      <p style="color:var(--suave);font-size:.72rem;margin-top:12px;">Las propuestas y apoyos de esta página son una simulación de participación. Sempai Room no posee los derechos de estas obras ni puede autorizar continuaciones, remakes o reediciones.</p>
+    </div> <!-- cierre correcto de Rescate -->
+
+    <div id="comunidad" class="pantalla">
+      <div class="top-completa">
+        <div><h1>👥 Comunidad Sempai Room</h1><p style="color:var(--suave);font-size:.82rem;margin-top:5px;">Conecta, comparte y encuentra a tu comunidad otaku.</p></div>
+        <button class="btn btn-gris" onclick="mostrar('inicio')">← Volver al inicio</button>
+      </div>
+      <div class="comunidad-layout">
+        <div class="comunidad-col">
+          <section class="tarjeta">
+            <div class="cabecera-sec"><h2>📰 Muro de la comunidad</h2></div>
+            <div class="tabs-muro">
+              <button id="tab-todos" class="activo" onclick="cambiarPestanaMuro('todos')">🌎 Todas las publicaciones</button>
+              <button id="tab-seguidos" onclick="cambiarPestanaMuro('seguidos')">💜 Usuarios que sigo</button>
+              <button id="tab-mi-perfil" onclick="mostrarMiPerfil()">👤 Mi perfil</button>
+            </div>
+          </section>
+          <section class="tarjeta">
+            <div class="cabecera-sec"><h3>✍️ Comparte algo con la comunidad</h3></div>
+            <form class="form-publicacion" id="form-publicacion" onsubmit="crearPublicacion(event)">
+              <textarea id="texto-publicacion" rows="3" maxlength="1200" placeholder="¿Qué estás viendo? Comparte un pensamiento, fanart, cosplay o recomendación..."></textarea>
+              <div class="form-acciones">
+                <label class="btn-secundario" for="imagen-publicacion">🖼️ Foto o video</label>
+                <input id="imagen-publicacion" type="file" accept="image/*,video/*" hidden onchange="previsualizarImagen(event)">
+                <span id="nombre-imagen" style="font-size:.72rem;color:var(--suave);">Sin archivo seleccionado</span>
+                <button class="btn btn-morado" type="submit">📣 Publicar</button>
+              </div>
+              <div id="preview-publicacion" style="display:none;"></div>
+            </form>
+          </section>
+          <section id="panel-mi-perfil" class="tarjeta" style="display:none;">
+            <div class="cabecera-sec"><h3>👤 Mi perfil</h3><button class="btn-ver-mas" onclick="editarPerfil()">Editar perfil</button></div>
+            <div class="perfil-portada"></div>
+            <div class="perfil-cabecera"><div class="usuario-avatar perfil-grande" id="mi-avatar">KV</div><div class="perfil-info"><h2 id="mi-nombre">Otaku_Master_88</h2><p id="mi-bio">Amante del anime, manga y cosplay ✨</p></div></div>
+            <div class="perfil-avatar-tools">
+              <label class="btn-secundario" for="foto-perfil-input">📷 Cambiar foto de perfil</label>
+              <input id="foto-perfil-input" type="file" accept="image/*" hidden onchange="cambiarFotoPerfil(event)">
+              <button class="btn-secundario" onclick="editarPerfil()">✏️ Editar nombre y biografía</button>
+            </div>
+            <div class="perfil-stats"><span><strong id="mi-publicaciones">0</strong> publicaciones</span><span><strong id="mi-amigos">0</strong> amigos</span><span><strong id="mi-seguidores">0</strong> seguidores</span><span><strong id="mi-siguiendo">0</strong> siguiendo</span></div>
+            <div class="perfil-relaciones">
+              <section class="tarjeta-relacion"><div class="cabecera-sec"><h3>👥 Mis seguidores</h3><strong id="titulo-total-seguidores">0</strong></div><div id="perfil-lista-seguidores" class="lista-usuarios"></div></section>
+              <section class="tarjeta-relacion"><div class="cabecera-sec"><h3>💜 Mis amigos</h3><strong id="titulo-total-amigos">0</strong></div><div id="perfil-lista-amigos" class="lista-usuarios"></div></section>
+            </div>
+            <form class="perfil-publicador" id="form-publicacion-perfil" onsubmit="crearPublicacionDesdePerfil(event)">
+              <h3 style="font-size:.9rem;">✍️ Publicar en mi muro</h3>
+              <textarea id="texto-publicacion-perfil" rows="3" maxlength="1200" placeholder="¿Qué quieres compartir con tus amigos y seguidores?"></textarea>
+              <div class="form-acciones">
+                <label class="btn-secundario" for="media-perfil">🖼️ Foto o video</label>
+                <input id="media-perfil" type="file" accept="image/*,video/*" hidden onchange="previsualizarMediaPerfil(event)">
+                <span id="nombre-media-perfil" style="font-size:.72rem;color:var(--suave);">Sin archivo seleccionado</span>
+                <button class="btn btn-morado" type="submit">📣 Publicar</button>
+              </div>
+              <div id="preview-media-perfil" style="display:none;"></div>
+            </form>
+            <div style="margin-top:16px;"><h3 style="font-size:.88rem;margin-bottom:10px;">Mis publicaciones</h3><div id="mis-publicaciones" class="comunidad-col"></div></div>
+          </section>
+          <section id="panel-perfil-ajeno" class="tarjeta" style="display:none;"></section>
+          <div id="lista-publicaciones" class="comunidad-col"></div>
+        </div>
+        <div class="comunidad-sidebar">
+          <section class="tarjeta"><div class="cabecera-sec"><h3>✨ Usuarios para descubrir</h3></div><div id="usuarios-sugeridos" class="lista-usuarios"></div></section>
+          <section class="tarjeta"><div class="cabecera-sec"><h3>🤝 Solicitudes de amistad</h3></div><div id="solicitudes-amistad" class="lista-usuarios"></div></section>
+          <section class="tarjeta"><div class="cabecera-sec"><h3>💜 Mis amigos</h3></div><div id="lista-amigos" class="lista-usuarios"></div></section>
+        </aside>
+      </div>
+    </div>
+
+
+  </main>
+
+  <script>
+    function mostrar(id) {
+      document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('visible'));
+      document.getElementById(id).classList.add('visible');
+
+      document.querySelectorAll('.menu button').forEach(b => b.classList.remove('activo'));
+      const btn = document.getElementById('btn-' + id);
+      if (btn) btn.classList.add('activo');
+    }
+
+    function reaccionar(msg) {
+      const box = document.getElementById('chat-mini');
+      const div = document.createElement('div');
+      div.innerHTML = `<span><strong>Tú:</strong> ${msg}</span><span style="color:var(--suave);">Ahora</span>`;
+      box.appendChild(div);
+      if (box.children.length > 3) box.removeChild(box.firstChild);
+    }
+
+    const listaMatch = ['Roronoa Zoro', 'Mikasa Ackerman', 'Violet Evergarden', 'Satoru Gojo'];
+    let pos = 0;
+
+    function cambiarMatch(like) {
+      if (like) alert('¡Match con ' + listaMatch[pos] + '!');
+      pos = (pos + 1) % listaMatch.length;
+      document.getElementById('nombre-match').textContent = listaMatch[pos];
+    }
+
+    /* FUNCIONES DE COMUNIDAD // MURO SOCIAL */
+    const usuarioActual = { id:'yo', nombre:'Otaku_Master_88', bio:'Amante del anime, manga y cosplay ✨', avatar:'KV' };
+    const usuariosDemo = [
+      {id:'u1',nombre:'Gojo_88',bio:'Jujutsu Kaisen es mi vida 💙',avatar:'五条'},
+      {id:'u2',nombre:'Yor_MX',bio:'Cosplayer y fan del anime 🌹',avatar:'Y'},
+      {id:'u3',nombre:'Tanjiro_K',bio:'Siempre buscando nuevos animes 🍃',avatar:'炭'},
+      {id:'u4',nombre:'Nezuko_A',bio:'Fanart, manga y noches de anime 🌸',avatar:'禰'},
+      {id:'u5',nombre:'Kaito_Anime',bio:'Coleccionista de manga 📚',avatar:'K'},
+      {id:'u6',nombre:'MikaSakura',bio:'Dibujos y edits de anime 🎨',avatar:'M'},
+      {id:'u7',nombre:'LeviAckerman_Fan',bio:'Shingeki no Kyojin siempre ⚔️',avatar:'L'},
+      {id:'u8',nombre:'HanaMoon',bio:'Anime, música y amistad 🌙',avatar:'H'},
+      {id:'u9',nombre:'Itadori_Yuji',bio:'Energía positiva y JJK 🥊',avatar:'虎'},
+      {id:'u10',nombre:'RinCosplay',bio:'Cosplay en proceso ✨',avatar:'R'},
+      {id:'u11',nombre:'AkiraNeko',bio:'猫 y anime 🐈',avatar:'A'},
+      {id:'u12',nombre:'Sora_2000',bio:'Fan del anime clásico 💫',avatar:'S'}
+    ];
+    let pestanaMuro='todos', imagenPendiente='', tipoMediaPendiente='', usuarioVisitado=null;
+    function leerDatosComunidad(){
+      try{
+        const d=JSON.parse(localStorage.getItem('kizunaComunidad')||'{}');
+        return {
+          publicaciones:Array.isArray(d.publicaciones)?d.publicaciones:[
+            {id:'demo1',autorId:'u1',autor:'Gojo_88',avatar:'五条',texto:'¡Acabo de terminar una sesión de Jujutsu Kaisen! ¿Cuál es su personaje favorito? 💙',imagen:'',likes:[],comentarios:[{autor:'Yor_MX',texto:'¡Gojo, obviamente! 😎'}],fecha:'Publicación de ejemplo'},
+            {id:'demo2',autorId:'u2',autor:'Yor_MX',avatar:'Y',texto:'Estoy preparando un nuevo cosplay. ¡Pronto les enseñaré el resultado! 🌹',imagen:'',likes:[],comentarios:[],fecha:'Publicación de ejemplo'}
+          ],
+          siguiendo:Array.isArray(d.siguiendo)?d.siguiendo:['u1'],
+          seguidores:Array.isArray(d.seguidores)?d.seguidores:['u2','u3'],
+          amigos:Array.isArray(d.amigos)?d.amigos:[],
+          solicitudes:Array.isArray(d.solicitudes)?d.solicitudes:[],
+          perfil:d.perfil||{nombre:usuarioActual.nombre,bio:usuarioActual.bio,avatar:usuarioActual.avatar}
+        };
+      }catch(e){return {publicaciones:[],siguiendo:[],seguidores:[],amigos:[],solicitudes:[],perfil:{...usuarioActual}};}
+    }
+    let datosComunidad=leerDatosComunidad();
+    function guardarComunidad(){localStorage.setItem('kizunaComunidad',JSON.stringify(datosComunidad));}
+    function escaparHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function buscarUsuario(id){return usuariosDemo.find(u=>u.id===id)||(id==='yo'?{...usuarioActual,...datosComunidad.perfil}:null);}
+    function avatarHTML(u,extra=''){
+      const a=u&&u.avatar?u.avatar:'?';
+      return `<div class="post-avatar ${extra}">${a.startsWith('data:image/')?`<img src="${a}" alt="">`:escaparHTML(a)}</div>`;
+    }
+    function cambiarPestanaMuro(tipo){
+      pestanaMuro=tipo;usuarioVisitado=null;
+      document.getElementById('tab-todos').classList.toggle('activo',tipo==='todos');
+      document.getElementById('tab-seguidos').classList.toggle('activo',tipo==='seguidos');
+      document.getElementById('panel-mi-perfil').style.display='none';
+      document.getElementById('panel-perfil-ajeno').style.display='none';
+      document.getElementById('form-publicacion').parentElement.style.display='';
+      document.getElementById('lista-publicaciones').style.display='flex';
+      renderizarPublicaciones();
+    }
+    function crearPublicacion(e){
+      e.preventDefault();
+      const texto=document.getElementById('texto-publicacion').value.trim();
+      if(!texto&&!imagenPendiente)return;
+      datosComunidad.publicaciones.unshift({
+        id:'p'+Date.now(),autorId:'yo',autor:datosComunidad.perfil.nombre,avatar:datosComunidad.perfil.avatar,
+        texto,imagen:tipoMediaPendiente==='image'?imagenPendiente:'',video:tipoMediaPendiente==='video'?imagenPendiente:'',
+        likes:[],comentarios:[],fecha:new Date().toLocaleString('es-MX')
+      });
+      guardarComunidad();document.getElementById('texto-publicacion').value='';
+      limpiarMediaPrincipal();renderizarComunidad();
+    }
+    function limpiarMediaPrincipal(){
+      imagenPendiente='';tipoMediaPendiente='';
+      document.getElementById('imagen-publicacion').value='';
+      document.getElementById('nombre-imagen').textContent='Sin archivo seleccionado';
+      document.getElementById('preview-publicacion').innerHTML='';
+      document.getElementById('preview-publicacion').style.display='none';
+    }
+    function cargarArchivoMedia(archivo, callback){
+      if(!archivo)return;
+      const esImagen=archivo.type.startsWith('image/');
+      const esVideo=archivo.type.startsWith('video/');
+      if(!esImagen&&!esVideo){alert('Selecciona una foto o un video.');return;}
+      const limite=esImagen?2*1024*1024:1.5*1024*1024;
+      if(archivo.size>limite){
+        alert(esImagen?'La foto debe pesar menos de 2 MB.':'En esta versión de demostración, el video debe pesar menos de 1.5 MB.');
+        return;
+      }
+      const lector=new FileReader();
+      lector.onload=()=>callback(lector.result,esImagen?'image':'video',archivo.name);
+      lector.readAsDataURL(archivo);
+    }
+    function previsualizarImagen(e){
+      const f=e.target.files[0];if(!f)return;
+      cargarArchivoMedia(f,(contenido,tipo,nombre)=>{
+        imagenPendiente=contenido;tipoMediaPendiente=tipo;
+        const p=document.getElementById('preview-publicacion');
+        p.innerHTML=tipo==='image'?`<img class="post-imagen" src="${contenido}" alt="Vista previa">`:`<video class="post-video" src="${contenido}" controls></video>`;
+        p.style.display='block';document.getElementById('nombre-imagen').textContent=nombre;
+      });
+    }
+    let mediaPerfilPendiente='',tipoMediaPerfilPendiente='';
+    function previsualizarMediaPerfil(e){
+      const f=e.target.files[0];if(!f)return;
+      cargarArchivoMedia(f,(contenido,tipo,nombre)=>{
+        mediaPerfilPendiente=contenido;tipoMediaPerfilPendiente=tipo;
+        const p=document.getElementById('preview-media-perfil');
+        p.innerHTML=tipo==='image'?`<img class="post-imagen" src="${contenido}" alt="Vista previa">`:`<video class="post-video" src="${contenido}" controls></video>`;
+        p.style.display='block';document.getElementById('nombre-media-perfil').textContent=nombre;
+      });
+    }
+    function crearPublicacionDesdePerfil(e){
+      e.preventDefault();
+      const texto=document.getElementById('texto-publicacion-perfil').value.trim();
+      if(!texto&&!mediaPerfilPendiente)return;
+      datosComunidad.publicaciones.unshift({
+        id:'p'+Date.now(),autorId:'yo',autor:datosComunidad.perfil.nombre,avatar:datosComunidad.perfil.avatar,
+        texto,imagen:tipoMediaPerfilPendiente==='image'?mediaPerfilPendiente:'',video:tipoMediaPerfilPendiente==='video'?mediaPerfilPendiente:'',
+        likes:[],comentarios:[],fecha:new Date().toLocaleString('es-MX')
+      });
+      guardarComunidad();
+      document.getElementById('texto-publicacion-perfil').value='';
+      document.getElementById('media-perfil').value='';
+      document.getElementById('nombre-media-perfil').textContent='Sin archivo seleccionado';
+      document.getElementById('preview-media-perfil').innerHTML='';
+      document.getElementById('preview-media-perfil').style.display='none';
+      mediaPerfilPendiente='';tipoMediaPerfilPendiente='';
+      mostrarMiPerfil();
+    }
+    function cambiarFotoPerfil(e){
+      const f=e.target.files[0];if(!f)return;
+      if(!f.type.startsWith('image/')){alert('Elige una imagen para tu foto de perfil.');return;}
+      if(f.size>2*1024*1024){alert('La foto de perfil debe pesar menos de 2 MB.');return;}
+      const r=new FileReader();
+      r.onload=()=>{datosComunidad.perfil.avatar=r.result;guardarComunidad();mostrarMiPerfil();renderizarUsuarios();};
+      r.readAsDataURL(f);
+    }
+
+    function renderizarPublicaciones(destino='lista-publicaciones',filtro=null){
+      const box=document.getElementById(destino);if(!box)return;
+      let posts=filtro||datosComunidad.publicaciones;
+      if(!filtro&&pestanaMuro==='seguidos')posts=posts.filter(p=>p.autorId==='yo'||datosComunidad.siguiendo.includes(p.autorId));
+      if(!posts.length){box.innerHTML='<div class="vacio-muro">Todavía no hay publicaciones aquí. ¡Anímate a compartir algo! ✨</div>';return;}
+      box.innerHTML=posts.map(p=>`
+        <article class="publicacion">
+          <div class="post-cabecera">${avatarHTML({avatar:p.avatar})}<div class="post-meta"><strong>${escaparHTML(p.autor)}</strong><span>${escaparHTML(p.fecha||'')}</span></div>
+          ${p.autorId==='yo'?`<button class="btn-secundario" onclick="eliminarPublicacion('${p.id}')">Eliminar</button>`:`<button class="btn-secundario" onclick="verPerfil('${p.autorId}')">Ver perfil</button>`}</div>
+          ${p.texto?`<div class="post-texto">${escaparHTML(p.texto)}</div>`:''}
+          ${p.imagen?`<img class="post-imagen" src="${p.imagen}" alt="Imagen compartida">`:''}
+          ${p.video?`<video class="post-video" src="${p.video}" controls preload="metadata"></video>`:''}
+          <div class="post-acciones"><button class="${(p.likes||[]).includes('yo')?'liked':''}" onclick="alternarLike('${p.id}')">❤️ ${(p.likes||[]).length} Me gusta</button><button onclick="document.getElementById('comentario-${p.id}').focus()">💬 ${(p.comentarios||[]).length} Comentarios</button></div>
+          <div class="comentarios">${(p.comentarios||[]).map(c=>`<div class="comentario"><strong>${escaparHTML(c.autor)}</strong>${escaparHTML(c.texto)}</div>`).join('')}</div>
+          <form class="comentario-form" onsubmit="agregarComentario(event,'${p.id}')"><input id="comentario-${p.id}" maxlength="300" placeholder="Escribe un comentario..." required><button class="btn btn-morado" type="submit">Enviar</button></form>
+        </article>`).join('');
+    }
+    function alternarLike(id){
+      const p=datosComunidad.publicaciones.find(x=>x.id===id);if(!p)return;p.likes=p.likes||[];
+      p.likes=p.likes.includes('yo')?p.likes.filter(x=>x!=='yo'):[...p.likes,'yo'];guardarComunidad();renderizarComunidad();
+    }
+    function agregarComentario(e,id){
+      e.preventDefault();const p=datosComunidad.publicaciones.find(x=>x.id===id),i=document.getElementById('comentario-'+id);
+      if(!p||!i.value.trim())return;p.comentarios.push({autor:datosComunidad.perfil.nombre,texto:i.value.trim()});guardarComunidad();renderizarComunidad();
+    }
+    function eliminarPublicacion(id){
+      if(!confirm('¿Quieres eliminar esta publicación?'))return;
+      datosComunidad.publicaciones=datosComunidad.publicaciones.filter(p=>p.id!==id);guardarComunidad();renderizarComunidad();
+    }
+    function alternarSeguir(id){
+      datosComunidad.siguiendo=datosComunidad.siguiendo.includes(id)?datosComunidad.siguiendo.filter(x=>x!==id):[...datosComunidad.siguiendo,id];
+      guardarComunidad();renderizarComunidad();if(usuarioVisitado)verPerfil(id);
+    }
+    function solicitarAmistad(id){
+      if(datosComunidad.amigos.includes(id)||datosComunidad.solicitudes.includes(id)){alert('Ya enviaste una solicitud o esta persona ya es tu amigo.');return;}
+      datosComunidad.solicitudes.push(id);guardarComunidad();renderizarComunidad();alert('Solicitud de amistad de demostración enviada.');
+    }
+    function aceptarAmistad(id){
+      if(!datosComunidad.amigos.includes(id))datosComunidad.amigos.push(id);
+      datosComunidad.solicitudes=datosComunidad.solicitudes.filter(x=>x!==id);guardarComunidad();renderizarComunidad();
+    }
+    function renderizarUsuarios(){
+      document.getElementById('usuarios-sugeridos').innerHTML=usuariosDemo.map(u=>`
+        <div class="usuario-fila">${avatarHTML(u)}<div class="datos"><strong>${escaparHTML(u.nombre)}</strong><span>${escaparHTML(u.bio)}</span></div>
+        <button class="btn-secundario" onclick="alternarSeguir('${u.id}')">${datosComunidad.siguiendo.includes(u.id)?'Siguiendo':'Seguir'}</button>
+        <button class="btn-secundario" title="Agregar amigo" onclick="solicitarAmistad('${u.id}')">＋</button>
+        <button class="btn-secundario" onclick="verPerfil('${u.id}')">Ver</button></div>`).join('');
+      const solicitudes=datosComunidad.solicitudes.map(buscarUsuario).filter(Boolean);
+      document.getElementById('solicitudes-amistad').innerHTML=solicitudes.length?solicitudes.map(u=>`<div class="usuario-fila">${avatarHTML(u)}<div class="datos"><strong>${escaparHTML(u.nombre)}</strong><span>Solicitud pendiente</span></div><button class="btn btn-morado" onclick="aceptarAmistad('${u.id}')">Aceptar</button></div>`).join(''):'<div class="vacio-muro">No tienes solicitudes pendientes.</div>';
+      const amigos=datosComunidad.amigos.map(buscarUsuario).filter(Boolean);
+      document.getElementById('lista-amigos').innerHTML=amigos.length?amigos.map(u=>`<div class="usuario-fila">${avatarHTML(u)}<div class="datos"><strong>${escaparHTML(u.nombre)}</strong><span>● Amigo</span></div><button class="btn-secundario" onclick="verPerfil('${u.id}')">Ver</button></div>`).join(''):'<div class="vacio-muro">Aquí aparecerán tus amigos.</div>';
+    }
+    function mostrarMiPerfil(){
+      pestanaMuro='perfil';document.getElementById('panel-mi-perfil').style.display='block';document.getElementById('panel-perfil-ajeno').style.display='none';
+      document.getElementById('form-publicacion').parentElement.style.display='none';document.getElementById('lista-publicaciones').style.display='none';
+      document.getElementById('mi-nombre').textContent=datosComunidad.perfil.nombre;document.getElementById('mi-bio').textContent=datosComunidad.perfil.bio;
+      const av=document.getElementById('mi-avatar');av.innerHTML=datosComunidad.perfil.avatar.startsWith('data:image/')?`<img src="${datosComunidad.perfil.avatar}" alt="">`:escaparHTML(datosComunidad.perfil.avatar);
+      document.getElementById('mi-publicaciones').textContent=datosComunidad.publicaciones.filter(p=>p.autorId==='yo').length;
+      // Cifras y cuentas de ejemplo para que el perfil parezca una red social activa.
+      const seguidoresDemo=12480, amigosDemo=3260;
+      document.getElementById('mi-seguidores').textContent=seguidoresDemo.toLocaleString('es-MX');document.getElementById('mi-siguiendo').textContent='856';document.getElementById('mi-amigos').textContent=amigosDemo.toLocaleString('es-MX');
+      document.getElementById('titulo-total-seguidores').textContent=seguidoresDemo.toLocaleString('es-MX');
+      document.getElementById('titulo-total-amigos').textContent=amigosDemo.toLocaleString('es-MX');
+      const seguidores=usuariosDemo.slice(0,8);
+      const amigos=usuariosDemo.slice(0,8);
+      document.getElementById('perfil-lista-seguidores').innerHTML=seguidores.length?seguidores.map(u=>`<div class="usuario-fila">${avatarHTML(u)}<div class="datos"><strong>${escaparHTML(u.nombre)}</strong><span>Te sigue</span></div><button class="btn-secundario" onclick="verPerfil('${u.id}')">Ver</button></div>`).join(''):'<div class="vacio-muro">Aún no tienes seguidores.</div>';
+      document.getElementById('perfil-lista-amigos').innerHTML=amigos.length?amigos.map(u=>`<div class="usuario-fila">${avatarHTML(u)}<div class="datos"><strong>${escaparHTML(u.nombre)}</strong><span>● Amigo</span></div><button class="btn-secundario" onclick="verPerfil('${u.id}')">Ver</button></div>`).join(''):'<div class="vacio-muro">Tus amigos aparecerán aquí.</div>';
+      renderizarPublicaciones('mis-publicaciones',datosComunidad.publicaciones.filter(p=>p.autorId==='yo'));
+    }
+    function abrirMiPerfil(){
+      mostrar('comunidad');
+      mostrarMiPerfil();
+      document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('activo'));
+      document.getElementById('btn-perfil').classList.add('activo');
+    }
+    function editarPerfil(){
+      const n=prompt('¿Qué nombre de usuario quieres mostrar?',datosComunidad.perfil.nombre);if(n===null||!n.trim())return;
+      const b=prompt('Escribe una pequeña biografía:',datosComunidad.perfil.bio);if(b===null)return;
+      datosComunidad.perfil.nombre=n.trim();datosComunidad.perfil.bio=b.trim();guardarComunidad();mostrarMiPerfil();renderizarUsuarios();
+    }
+    function verPerfil(id){
+      const u=buscarUsuario(id);if(!u)return;usuarioVisitado=id;
+      document.getElementById('panel-mi-perfil').style.display='none';document.getElementById('panel-perfil-ajeno').style.display='block';
+      document.getElementById('form-publicacion').parentElement.style.display='none';document.getElementById('lista-publicaciones').style.display='none';
+      const siguiendo=datosComunidad.siguiendo.includes(id),amigo=datosComunidad.amigos.includes(id);
+      document.getElementById('panel-perfil-ajeno').innerHTML=`
+        <div class="perfil-portada"></div><div class="perfil-cabecera">${avatarHTML(u,'perfil-grande')}<div class="perfil-info"><h2>${escaparHTML(u.nombre)}</h2><p>${escaparHTML(u.bio)}</p></div></div>
+        <div class="perfil-stats"><span><strong>${datosComunidad.publicaciones.filter(p=>p.autorId===id).length}</strong> publicaciones</span><span><strong>${siguiendo?'Siguiendo':'No sigues'}</strong></span><span><strong>${amigo?'Amigo':'No es amigo'}</strong></span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;"><button class="btn btn-morado" onclick="alternarSeguir('${id}')">${siguiendo?'Dejar de seguir':'Seguir'}</button><button class="btn btn-coral" onclick="solicitarAmistad('${id}')">${amigo?'Ya es tu amigo':'＋ Agregar amigo'}</button><button class="btn btn-gris" onclick="cambiarPestanaMuro('todos')">← Volver al muro</button></div>
+        <h3 style="font-size:.9rem;margin:20px 0 10px;">Publicaciones de ${escaparHTML(u.nombre)}</h3><div id="publicaciones-perfil" class="comunidad-col"></div>`;
+      renderizarPublicaciones('publicaciones-perfil',datosComunidad.publicaciones.filter(p=>p.autorId===id));
+    }
+    function renderizarComunidad(){renderizarPublicaciones();renderizarUsuarios();if(pestanaMuro==='perfil')mostrarMiPerfil();else if(usuarioVisitado)verPerfil(usuarioVisitado);}
+    const mostrarOriginalKizuna=mostrar;
+    mostrar=function(id){
+      mostrarOriginalKizuna(id);
+      if(id==='comunidad'){
+        document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('activo'));
+        document.getElementById('btn-comunidad').classList.add('activo');
+        document.getElementById('panel-mi-perfil').style.display='none';document.getElementById('panel-perfil-ajeno').style.display='none';
+        document.getElementById('form-publicacion').parentElement.style.display='';document.getElementById('lista-publicaciones').style.display='flex';
+        pestanaMuro='todos';usuarioVisitado=null;document.getElementById('tab-todos').classList.add('activo');document.getElementById('tab-seguidos').classList.remove('activo');renderizarComunidad();
+      }
+    };
+    const mensajesSimuladosVivo=[
+      ['Aoi','NO PUEDE SER 😭😭'],['Ren','¡¡¡CORRE SHINJI!!!'],['Mika','LA ANIMACIÓN ESTÁ INCREÍBLE 🔥'],
+      ['Kuro','¿Vieron eso? ¡¡¡WOW!!!'],['Yumi','Estoy gritandoooo 😭'],['Akira','Este capítulo es una locura'],
+      ['Sora','NEON GENESIS EN SU MÁXIMO ESPLENDOR ✨'],['Hana','Necesito el siguiente episodio YA'],
+      ['LeviFan','Ese giro no me lo esperaba 😱'],['Neko','JAJAJA el chat está igual de intenso'],
+      ['Gojo_88','¡¡¡CINE ABSOLUTO!!! 🎬'],['Yor_MX','Alguien más está llorando? 💔'],
+      ['Tanjiro_K','Qué buen capítulo 🍃'],['MikaSakura','La música de fondo 🔥🔥'],['Kaito','NO LE HAGAN ESOOO']
+    ];
+    let indiceMensajeVivo=0, temporizadorChatVivo=null;
+    function insertarMensajeVivo(nombre,texto){
+      const lista=document.getElementById('chat-vivo-lista');if(!lista)return;
+      const item=document.createElement('div');item.className='comentario-vivo';
+      const autor=document.createElement('strong');autor.textContent=nombre+':';
+      const mensaje=document.createElement('span');mensaje.textContent=texto;
+      item.appendChild(autor);item.appendChild(mensaje);lista.appendChild(item);
+      while(lista.children.length>45)lista.removeChild(lista.firstChild);
+      lista.scrollTop=lista.scrollHeight;
+    }
+    function iniciarChatVivo(){
+      const lista=document.getElementById('chat-vivo-lista');if(!lista)return;
+      if(temporizadorChatVivo){clearInterval(temporizadorChatVivo);temporizadorChatVivo=null;}
+      lista.innerHTML='';indiceMensajeVivo=0;
+      for(let i=0;i<5;i++){const m=mensajesSimuladosVivo[indiceMensajeVivo++%mensajesSimuladosVivo.length];insertarMensajeVivo(m[0],m[1]);}
+      temporizadorChatVivo=setInterval(()=>{
+        if(!document.getElementById('vivo').classList.contains('visible')){clearInterval(temporizadorChatVivo);temporizadorChatVivo=null;return;}
+        const m=mensajesSimuladosVivo[indiceMensajeVivo++%mensajesSimuladosVivo.length];insertarMensajeVivo(m[0],m[1]);
+      },1150);
+    }
+    function agregarComentarioPropio(texto){insertarMensajeVivo('Tú',texto);}
+    const mostrarConChatVivo=mostrar;
+    mostrar=function(id){mostrarConChatVivo(id);if(id==='vivo')iniciarChatVivo();};
+    function publicarMangaDemo(e){
+      e.preventDefault();
+      const titulo=document.getElementById('manga-titulo').value.trim();
+      const tipo=document.getElementById('manga-tipo').value;
+      const sinopsis=document.getElementById('manga-sinopsis').value.trim();
+      const archivos=[...document.getElementById('manga-archivos').files].map(f=>f.name);
+      if(!titulo||!sinopsis)return;
+      const tarjeta=document.createElement('article');tarjeta.className='tarjeta-completa';tarjeta.style.display='block';tarjeta.style.marginBottom='10px';
+      const h=document.createElement('h3');h.textContent=titulo;
+      const t=document.createElement('p');t.style.cssText='color:var(--dorado);font-size:.75rem;margin:6px 0';t.textContent=tipo+' · Obra de la comunidad';
+      const d=document.createElement('p');d.style.cssText='color:var(--suave);font-size:.82rem;line-height:1.5';d.textContent=sinopsis;
+      const f=document.createElement('p');f.style.cssText='color:var(--suave);font-size:.72rem;margin-top:8px';f.textContent=archivos.length?'Archivos seleccionados: '+archivos.join(', '):'Sin archivos adjuntos';
+      tarjeta.append(h,t,d,f);const lista=document.getElementById('lista-mangas-demo');if(lista.querySelector('p'))lista.innerHTML='';lista.prepend(tarjeta);e.target.reset();alert('¡Tu obra se agregó a esta demostración!');
+    }
+    function apoyarObra(btn){const n=btn.querySelector('span');n.textContent=String(Number(n.textContent)+1);btn.style.opacity='.8';}
+    function enviarPropuestaRescate(){const nombre=document.getElementById('propuesta-rescate'),motivo=document.getElementById('motivo-rescate');if(!nombre.value.trim()){alert('Escribe el nombre de la obra.');return;}const p=document.createElement('p');p.style.cssText='padding:9px;margin-top:7px;border:1px solid var(--borde);border-radius:9px;color:var(--suave);font-size:.8rem';p.textContent='💜 '+nombre.value.trim()+(motivo.value.trim()?' — '+motivo.value.trim():'');document.getElementById('lista-propuestas-rescate').prepend(p);nombre.value='';motivo.value='';}
+
+    guardarComunidad();
+
+  </script>
+</body>
+</html>
